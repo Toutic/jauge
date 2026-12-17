@@ -136,7 +136,7 @@ function countUp(id, target){
 function esc(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML;}
 async function main(){
   try{
-    const r = await fetch('tokens.json?ts='+Date.now());
+    const r = await fetch('https://raw.githubusercontent.com/Toutic/jauge/main/tokens.json?ts='+Date.now());
     if(!r.ok) throw 0;
     const D = await r.json();
     // simulate the pool: walk entries in order, explode at >=100
