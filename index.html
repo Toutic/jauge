@@ -138,11 +138,11 @@ async function main(){
   try{
     const r = await fetch('https://raw.githubusercontent.com/Toutic/jauge/main/tokens.json?ts='+Date.now());
     if(!r.ok) throw 0;
-    const D = await r.json();
+    const D = await r.json(); const EN=Array.isArray(D)?D:EN; const ACT=Array.isArray(D)?[]:ACT; const UPD=Array.isArray(D)?'':UPD;
     // simulate the pool: walk entries in order, explode at >=100
     let pool=0, explosions=0, total=0;
     const expl=[];
-    (D.entries||[]).slice().sort((a,b)=>(a.ts>b.ts?1:-1)).forEach(e=>{
+    EN.slice().sort((a,b)=>(a.ts>b.ts?1:-1)).forEach(e=>{
       total += e.tokens||1; pool += e.tokens||1;
       if(pool>=100){ explosions++; expl.push({ts:e.ts, label:e.label}); pool-=100; }
     });
@@ -151,7 +151,7 @@ async function main(){
     document.getElementById('pillexp').innerHTML='💥 explosions <b>'+explosions+'</b>';
     document.getElementById('pilltotal').innerHTML='total gagné <b>'+total+'</b>';
     // pending actions
-    const pend=(D.actions||[]).filter(a=>a.status==='pending');
+    const pend=ACT.filter(a=>a.status==='pending');
     const card=document.getElementById('actioncard'), list=document.getElementById('actionlist');
     if(pend.length){
       card.style.display='block';
@@ -166,7 +166,7 @@ async function main(){
     const el=document.getElementById('explist');
     if(expl.length){
       el.innerHTML = expl.map(x=>{
-        const a=(D.actions||[]).find(a=>a.explosion_ts===x.ts);
+        const a=ACT.find(a=>a.explosion_ts===x.ts);
         const tag=a?(a.status==='done'?'<span class="tag done">FAITE ✔</span>':'<span class="tag pend">EN ATTENTE</span>'):'';
         return '<div class="row"><div class="boom">💥</div><div><div class="t">Explosion n°'+(expl.indexOf(x)+1)+' '+tag+'</div>'+
           (a?'<div class="d">Action : '+esc(a.task)+'</div>':'')+'<div class="d">'+esc(x.ts)+'</div></div></div>';
@@ -176,9 +176,9 @@ async function main(){
     }
     // history
     const hl=document.getElementById('histlist');
-    hl.innerHTML=(D.entries||[]).slice().sort((a,b)=>(a.ts>b.ts?-1:1)).map(e=>
+    hl.innerHTML=EN.slice().sort((a,b)=>(a.ts>b.ts?-1:1)).map(e=>
       '<li><div class="dot"></div><div class="when">'+esc(e.ts)+'</div><div>'+esc(e.label)+' <b style="color:var(--acc2)">+'+(e.tokens||1)+'</b></div></li>').join('');
-    document.getElementById('upd').textContent='mis à jour le '+(D.updated||'—');
+    document.getElementById('upd').textContent='mis à jour le '+UPD;
     if(expl.length) burst();
   }catch(err){
     document.getElementById('gsub').textContent='…';
