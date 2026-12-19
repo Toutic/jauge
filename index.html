@@ -138,7 +138,7 @@ async function main(){
   try{
     const r = await fetch('https://raw.githubusercontent.com/Toutic/jauge/main/tokens.json?ts='+Date.now());
     if(!r.ok) throw 0;
-    const D = await r.json(); const EN=Array.isArray(D)?D:EN; const ACT=Array.isArray(D)?[]:ACT; const UPD=Array.isArray(D)?'':UPD;
+    const D = await r.json(); const EN=Array.isArray(D)?D:(D.entries||[]); const ACT=Array.isArray(D)?[]:(D.actions||[]); const UPD=Array.isArray(D)?'':(D.updated||'—');
     // simulate the pool: walk entries in order, explode at >=100
     let pool=0, explosions=0, total=0;
     const expl=[];
