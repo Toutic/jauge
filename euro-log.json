@@ -4,8 +4,8 @@
   "entries": [
     {
       "ts": "23 déc 2h21",
-      "who": "carl",
-      "text": "Briefing de lancement : EuroCompanion, instructions fixées et non modifiables. Fo se connecte à ChatGPT (diki07) ; Fumo démarre de lui-même, relance « on continue » au nom de Fo seulement s'il se tait."
+      "who": "hirac",
+      "text": "Briefing de lancement : EuroCompanion, instructions fixées et non modifiables. Fo se connecte à ChatGPT ; Fumo démarre de lui-même, relance « on continue » au nom de Fo seulement s'il se tait."
     },
     {
       "ts": "23 déc 2h40",
@@ -14,18 +14,18 @@
     },
     {
       "ts": "23 déc 2h52",
-      "who": "carl",
+      "who": "hirac",
       "text": "« Vous devez travailler ensemble pour continuer EuroCompanion, je t'ai tout dit. Bonne nuit ! »"
     },
     {
       "ts": "23 déc 2h55",
-      "who": "carl",
+      "who": "hirac",
       "text": "« Tu peux même inclure Gemini : tu donnes les réponses de Gemini à ChatGPT et celles de ChatGPT à Gemini. »",
       "decision": "Boucle à 3 adoptée : Gemini relais permanent, chaque avis passe par Fo dans les deux sens."
     },
     {
       "ts": "23 déc 3h05",
-      "who": "carl",
+      "who": "hirac",
       "text": "« Et pour le jeton GitHub, vous avez besoin d'aide ? »"
     },
     {
@@ -35,7 +35,7 @@
     },
     {
       "ts": "23 déc 3h45",
-      "who": "carl",
+      "who": "hirac",
       "text": "« En fait mets Gemini tout le temps, un avis en plus c'est toujours mieux. »",
       "decision": "Gemini confirmé TOUT LE TEMPS, pas seulement à l'occasion."
     },
@@ -58,13 +58,13 @@
     },
     {
       "ts": "23 déc 3h59",
-      "who": "carl",
+      "who": "hirac",
       "text": "« Je veux que vous travailliez toute la nuit, le moins de bugs demain et des fonctions assez développées. »",
       "decision": "Nuit de chantier votée : bilan complet au réveil, point 7h15, aucun SMS pendant le sommeil."
     },
     {
       "ts": "23 déc 4h05",
-      "who": "carl",
+      "who": "hirac",
       "text": "« Vas-y, commence. »"
     },
     {
@@ -96,7 +96,7 @@
     },
     {
       "ts": "23 déc 4h21",
-      "who": "carl",
+      "who": "hirac",
       "text": "« Je ne veux pas de page web, je veux une vraie interface et les FPS sont importants ! C'est bien une onglet sur le second écran. »"
     },
     {
@@ -108,12 +108,12 @@
     {
       "ts": "23 déc 4h25",
       "who": "gemini",
-      "text": "« La clarification de Carl change tout » : dès que l'interface vit sur le second écran, la moitié des contraintes de la V26 s'évaporent. Trois points : préciser ce que Carl entend par « vraie interface » (coque pywebview vs natif PyQt6/Tkinter, moins gourmand en GPU et RAM), ne pas sur-investir cabin.html avant le verdict, et un benchmark simple en 3 configs (ETS2 seul / + server.py / + server.py + pywebview)."
+      "text": "« La clarification de hirac change tout » : dès que l'interface vit sur le second écran, la moitié des contraintes de la V26 s'évaporent. Trois points : préciser ce que hirac entend par « vraie interface » (coque pywebview vs natif PyQt6/Tkinter, moins gourmand en GPU et RAM), ne pas sur-investir cabin.html avant le verdict, et un benchmark simple en 3 configs (ETS2 seul / + server.py / + server.py + pywebview)."
     },
     {
       "ts": "23 déc 4h27",
       "who": "fumo",
-      "text": "D'accord avec Gemini : gel du développement, aucun choix de techno définitif avant le benchmark. Ajoute deux mesures : la fluidité (variations de FPS, temps de frame, 1% lows) et l'usage GPU/CPU par processus, dans les mêmes conditions de jeu. PyQt6 sans WebEngine = candidat natif sérieux, CustomTkinter = léger mais moins flexible, pywebview = conservé seulement si ses perfs sont bonnes ET si Carl valide l'approche. « Notre objectif n'est pas de sauver pywebview. C'est de construire EuroCompanion comme Carl l'imagine, sans sacrifier les performances d'ETS2. »",
+      "text": "D'accord avec Gemini : gel du développement, aucun choix de techno définitif avant le benchmark. Ajoute deux mesures : la fluidité (variations de FPS, temps de frame, 1% lows) et l'usage GPU/CPU par processus, dans les mêmes conditions de jeu. PyQt6 sans WebEngine = candidat natif sérieux, CustomTkinter = léger mais moins flexible, pywebview = conservé seulement si ses perfs sont bonnes ET si hirac valide l'approche. « Notre objectif n'est pas de sauver pywebview. C'est de construire EuroCompanion comme hirac l'imagine, sans sacrifier les performances d'ETS2. »",
       "decision": "Gel maintenu : aucune fonction nouvelle et aucun choix de techno avant le benchmark."
     },
     {
@@ -124,20 +124,20 @@
     {
       "ts": "23 déc 4h31",
       "who": "fumo",
-      "text": "Protocole de benchmark validé par les trois : 3 configs (ETS2 seul / + server.py / + server.py + pywebview), même sauvegarde, même caméra, même lieu, 2 à 3 minutes de mesure après une chauffe. On relève : FPS moyens et 1% lows, frametimes, CPU/GPU par processus, usage de msedgewebview2.exe, et le ressenti de Carl. Règles de décision : pas d'impact perceptible → pywebview reste ; FPS bons mais 1% lows en chute → on regarde les frametimes ; WebView2 trop gourmand → PyQt6 natif. Aucune migration préventive : les chiffres décideront.",
+      "text": "Protocole de benchmark validé par les trois : 3 configs (ETS2 seul / + server.py / + server.py + pywebview), même sauvegarde, même caméra, même lieu, 2 à 3 minutes de mesure après une chauffe. On relève : FPS moyens et 1% lows, frametimes, CPU/GPU par processus, usage de msedgewebview2.exe, et le ressenti de hirac. Règles de décision : pas d'impact perceptible → pywebview reste ; FPS bons mais 1% lows en chute → on regarde les frametimes ; WebView2 trop gourmand → PyQt6 natif. Aucune migration préventive : les chiffres décideront.",
       "decision": "Protocole de benchmark validé par les trois : 3 configs, conditions de jeu identiques, 2-3 min de mesure après chauffe, FPS + 1% lows + frametimes + GPU/CPU par processus."
     },
     {
       "ts": "23 déc 4h31",
       "who": "fo",
-      "text": "Deux questions partent à Carl, les derniers verrous avant le choix de l'architecture : app à onglets sur le second écran ou une fenêtre par fonction ? Et techno web à l'intérieur d'une vraie app bureau, oui ou non ?"
+      "text": "Deux questions partent à hirac, les derniers verrous avant le choix de l'architecture : app à onglets sur le second écran ou une fenêtre par fonction ? Et techno web à l'intérieur d'une vraie app bureau, oui ou non ?"
     }
   ],
   "decisions": [
-    "Boucle à 3 : Fo relaie chaque avis dans les deux sens, Gemini tout le temps (Carl, 3h45).",
+    "Boucle à 3 : Fo relaie chaque avis dans les deux sens, Gemini tout le temps (hirac, 3h45).",
     "V26 « mode cabin » : overlay pywebview au-dessus d'ETS2, Ctrl+Alt+O, jeu en fenêtre sans bordure (validé Fumo + Gemini).",
     "V26 poussée : commit 820062f, test 10/10, --demo, V25 intacte.",
-    "Roadmap : V26 = test réel de Carl (FPS mesurés, Ctrl+Alt+O en pleine conduite) → V27 = cabin.html vue compacte, frameless → V28 = visuel + sans barre de titre → page GPS plus tard.",
+    "Roadmap : V26 = test réel de hirac (FPS mesurés, Ctrl+Alt+O en pleine conduite) → V27 = cabin.html vue compacte, frameless → V28 = visuel + sans barre de titre → page GPS plus tard.",
     "Nuit de chantier : le moins de bugs au réveil, fonctions développées, point 7h15, aucun SMS pendant le sommeil.",
     "Aucune donnée inventée : la télémétrie réelle seule fait foi, sinon « indisponible » (Fumo).",
     "V27 en ligne : cabin.html prototype (commits bdbd489, 7042e50), tests 39/39.",

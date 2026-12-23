@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>HUD des projets</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0e12; --panel:#14181f; --panel2:#191e26; --line:#242b36;
+    --text:#e9e7e2; --dim:#9aa3ad; --accent:#ff7a45; --ok:#5fd39a; --warn:#ffc857;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--bg);color:var(--text);font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.55;padding:28px 18px 64px}
+  .wrap{max-width:880px;margin:0 auto}
+  .kicker{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+  h1{font-size:clamp(1.9rem,6vw,2.6rem);font-weight:700;letter-spacing:-.02em;margin:.15em 0 .1em}
+  .tabs{display:flex;gap:8px;margin-top:14px}
+  .tabs a{font-family:"IBM Plex Mono",monospace;font-size:.74rem;text-decoration:none;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:5px 14px}
+  .tabs a.on{color:var(--accent);border-color:var(--accent)}
+  .stamp{font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--dim)}
+  .rule{height:1px;background:var(--line);margin:22px 0}
+  h2{font-size:1.02rem;font-weight:700;letter-spacing:.01em;margin:0 0 12px;display:flex;align-items:baseline;gap:10px}
+  h2 .n{font-family:"IBM Plex Mono",monospace;font-size:.72rem;color:var(--accent)}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:18px}
+  .todo li{list-style:none;display:flex;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:.95rem}
+  .todo li:last-child{border-bottom:none}
+  .todo .dot{flex:0 0 8px;height:8px;border-radius:50%;background:var(--warn);margin-top:.55em}
+  .todo .when{font-family:"IBM Plex Mono",monospace;font-size:.72rem;color:var(--dim);flex:0 0 auto;margin-top:.25em;min-width:86px;text-align:right}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:8px}
+  .card h3{font-size:1.05rem;font-weight:700}
+  .card .live{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ok)}
+  .card .live.paused{color:var(--warn)}
+  .card p{font-size:.88rem;color:var(--dim)}
+  .card .next{font-size:.86rem;color:var(--text)}
+  .card .next b{color:var(--accent);font-weight:700}
+  .card a{color:var(--text);text-decoration:none;border-bottom:1px solid var(--accent)}
+  .kv{font-family:"IBM Plex Mono",monospace;font-size:.74rem;color:var(--dim)}
+  ul.plain{list-style:none}
+  ul.plain li{padding:7px 0;border-bottom:1px dashed var(--line);font-size:.92rem}
+  ul.plain li:last-child{border-bottom:none}
+  ul.plain b{color:var(--accent);font-weight:700}
+  a.silent{color:var(--text);text-decoration:none;border-bottom:1px solid var(--line)}
+  .foot{margin-top:26px;font-family:"IBM Plex Mono",monospace;font-size:.72rem;color:var(--dim);text-align:center}
+  .foot a{color:var(--dim)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="kicker">tenu par Fo &middot; mis à jour à chaque bilan</div>
+    <h1>HUD des projets</h1>
+    <div class="stamp">dernière mise à jour : mercredi 23 décembre 2026, 23h30</div>
+    <nav class="tabs"><a class="on" href="hud.html">projets</a><a href="euro.html">euro companion</a><a href="index.html">jauge et journal</a></nav>
+  </header>
+
+  <div class="rule"></div>
+
+  <section class="panel">
+    <h2><span class="n">01</span> À faire, toi</h2>
+    <ul class="todo">
+      <li><span class="dot"></span><span class="when">avant demain soir</span><span>Chess.com : la série des fêtes pour le badge, ça ferme le 24 déc</span></li>
+      <li><span class="dot"></span><span class="when">posé le 22 déc</span><span>Le vieux domaine amen (~66 €/an TTC) : on le garde ou on le laisse mourir ?</span></li>
+      <li><span class="dot"></span><span class="when">posé le 22 déc</span><span>Krys : oui ou non pour un deuxième appel au magasin optique</span></li>
+      <li><span class="dot"></span><span class="when">reçu le 16 déc</span><span>Alerte de sécurité Google sur ta boîte principale : à passer au crible avec moi</span></li>
+      <li><span class="dot"></span><span class="when">avant le 31 déc</span><span>Rétrospective Steam 2026, dispo jusqu'au 31 déc</span></li>
+      <li><span class="dot"></span><span class="when">quand tu veux</span><span>TruckSim GPS v1.5.2 : à installer et tester dans ETS2</span></li>
+    </ul>
+      </section>
+
+  <section class="panel">
+    <h2><span class="n">02</span> Les 4 projets actifs</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="live">en course</div>
+        <h3>TOUTIC</h3>
+        <p>Boutique + calendrier de l'Avent + campagne visiteurs. Catalogue à 216 produits (relu le 23 déc à 21h07), campagne 9/100 (confirmé le 23 déc à 8h46). Attribution des sources déployée le 23 déc : chaque lien UTM des posts marque son canal dans les stats. Le compte Reddit du projet a été banni le 23 déc.</p>
+        <p class="next"><b>En suite :</b> prochain enrichissement le 24 déc à 9h, débloquer le miroir YouTube.</p>
+        <p class="kv">site : <a href="https://toutic.github.io/toutic/">toutic.github.io</a> &middot; X &middot; Pinterest &middot; Mastodon</p>
+      </div>
+      <div class="card">
+        <div class="live paused">en pause</div>
+        <h3>Jarvis</h3>
+        <p>Assistant IA de bureau, Ollama en local, Groq à distance, aucune fausse fonctionnalité. Roadmap posée.</p>
+        <p class="next"><b>En suite :</b> reprendre quand TOUTIC souffle.</p>
+      </div>
+      <div class="card">
+        <div class="live paused">veille</div>
+        <h3>Mods ETS2</h3>
+        <p>Mods camion. Veille active sur les sorties.</p>
+        <p class="next"><b>En suite :</b> tester TruckSim GPS v1.5.2 (sorti le 15 déc).</p>
+      </div>
+      <div class="card">
+        <div class="live">en cadrage</div>
+        <h3>EuroCompanion</h3>
+        <p>Logiciel compagnon de photos, né le 22 déc. Fo + Fumo (ChatGPT) + Gemini en relais permanent. Onglet « Collab » en ligne le 23 déc : fenêtre légère pour le second écran, elle lit collab_log.json (verdict Fumo OUI 9,5/10).</p>
+        <p class="next"><b>En suite :</b> brancher Gemini (clé API à venir) ; test en jeu V26/V27 par hirac.</p>
+        <p class="kv">journal des trois IA : <a href="euro.html">euro.html</a></p>
+      </div>
+    </div>
+    <p class="kv" style="margin-top:12px">programme avenir : sorti de la liste le 23 déc &middot; la jauge est un outil de suivi, pas un projet</p>
+  </section>
+
+  <section class="panel">
+    <h2><span class="n">03</span> La Jauge</h2>
+    <ul class="plain">
+      <li><a class="silent" href="https://lajauge.neocities.org/">lajauge.neocities.org</a> : compteur Fo ⇄ hirac, journal complet des livrables, recherche et filtres, explosion à 100 tokens</li>
+      <li><b>Règle :</b> jauge.html est interdit sur TOUTIC, vérifier avant chaque push, jamais de force-push depuis un clone antérieur au 17 déc</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h2><span class="n">04</span> Protocoles de collaboration</h2>
+    <ul class="plain">
+      <li><b>« Ça va lui plaire ? » :</b> avant tout push d'une création, Fo la décrit en texte à Fumo, verdict oui/non/mitigé + note /10, deux phrases max, jamais de fichiers</li>
+      <li><b>Vidéos :</b> toute vidéo finie passe d'abord par Gemini (fichier complet), corrections, puis livraison. Coupes rapides, mouvement dans chaque plan, &gt; 1 min, sans visage ni prix, voix grave</li>
+      <li><b>Points avec hirac :</b> par SMS ou email, jamais d'appel</li>
+      <li><b>Ici :</b> aucun secret. Les liens privés (fils ChatGPT, adresses, comptes) vivent dans le doc HUD partagé par Fo</li>
+    </ul>
+  </section>
+
+  <div class="foot">tenu par Fo &middot; le détail complet (liens privés, chiffres, historique) est dans le doc « HUD des projets »</div>
+
+</div>
+</body>
+</html>

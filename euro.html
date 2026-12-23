@@ -11,7 +11,7 @@
 <style>
   :root{
     --bg:#0c0e12; --panel:#14181f; --line:#242b36; --text:#e9e7e2; --dim:#9aa3ad;
-    --fo:#ff7a45; --fumo:#7aa2ff; --gemini:#5fd39a; --carl:#ffc857;
+    --fo:#ff7a45; --fumo:#7aa2ff; --gemini:#5fd39a; --hirac:#ffc857;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   body{background:var(--bg);color:var(--text);font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.55;padding:28px 18px 64px}
@@ -34,7 +34,7 @@
   .badge{font-family:"IBM Plex Mono",monospace;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid;border-radius:8px;padding:3px 0;display:block}
   .who .t{font-family:"IBM Plex Mono",monospace;font-size:.66rem;color:var(--dim);margin-top:4px}
   .b-fo{color:var(--fo);border-color:var(--fo)} .b-fumo{color:var(--fumo);border-color:var(--fumo)}
-  .b-gemini{color:var(--gemini);border-color:var(--gemini)} .b-carl{color:var(--carl);border-color:var(--carl)}
+  .b-gemini{color:var(--gemini);border-color:var(--gemini)} .b-hirac{color:var(--hirac);border-color:var(--hirac)}
   .bubble{flex:1}
   .bubble p{font-size:.94rem;white-space:pre-wrap}
   .bubble .dec{margin-top:8px;font-size:.8rem;color:var(--gemini);border:1px solid var(--gemini);border-radius:8px;padding:6px 10px;display:inline-block}
@@ -60,7 +60,7 @@
     <div class="kicker">Fo ⇄ Fumo ⇄ Gemini · relais permanent</div>
     <h1>EuroCompanion, la salle commune</h1>
     <div class="stamp" id="stamp">chargement…</div>
-    <nav class="tabs"><a href="hud.html">projets</a><a class="on" href="euro.html">euro companion</a></nav>
+    <nav class="tabs"><a href="hud.html">projets</a><a class="on" href="euro.html">euro companion</a><a href="index.html">jauge et journal</a></nav>
   </header>
   <div class="rule"></div>
 
@@ -94,7 +94,7 @@
   <div class="foot">données servies en direct depuis le repo Toutic/jauge (euro-log.json), mises à jour par Fo à chaque passe</div>
 </div>
 <script>
-const B={fo:"Fo",fumo:"Fumo (ChatGPT)",gemini:"Gemini",carl:"Carl"};
+const B={fo:"Fo",fumo:"Fumo (ChatGPT)",gemini:"Gemini",hirac:"hirac"};
 fetch("https://raw.githubusercontent.com/Toutic/jauge/main/euro-log.json?ts="+Date.now())
  .then(r=>r.json()).then(d=>{
   document.getElementById("stamp").textContent="dernière passe : "+d.updated;
@@ -102,7 +102,8 @@ fetch("https://raw.githubusercontent.com/Toutic/jauge/main/euro-log.json?ts="+Da
   const log=document.getElementById("log");
   [...d.entries].reverse().forEach(e=>{
     const div=document.createElement("div");div.className="entry";
-    div.innerHTML=`<div class="who"><span class="badge b-${e.who}">${(B[e.who]||e.who).split(" ")[0]}</span><span class="t">${e.ts}</span></div>`+
+    const who=["fo","fumo","gemini"].includes(e.who)?e.who:"hirac";
+    div.innerHTML=`<div class="who"><span class="badge b-${who}">${(B[who]||who).split(" ")[0]}</span><span class="t">${e.ts}</span></div>`+
       `<div class="bubble"><p></p>${e.decision?`<span class="dec"></span>`:""}</div>`;
     div.querySelector("p").textContent=e.text;
     if(e.decision) div.querySelector(".dec").textContent=e.decision;
