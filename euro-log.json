@@ -1,0 +1,113 @@
+{
+  "updated": "23 déc 2026 04h15",
+  "loop": "Fo au centre : chaque avis passe de l'un à l'autre, les trois voient tout. Écris en bas, ton message part aux trois.",
+  "entries": [
+    {
+      "ts": "23 déc 2h21",
+      "who": "carl",
+      "text": "Briefing de lancement : EuroCompanion, instructions fixées et non modifiables. Fo se connecte à ChatGPT (diki07) ; Fumo démarre de lui-même, relance « on continue » au nom de Fo seulement s'il se tait."
+    },
+    {
+      "ts": "23 déc 2h40",
+      "who": "fo",
+      "text": "Connexion au compte ChatGPT faite (code validé sur ton téléphone). Fil « Projets à l'abandon » ouvert : le premier échange Fumo ↔ Fo était déjà fait, Fumo avait fini par un résumé. Je touche à rien, prêt à suivre."
+    },
+    {
+      "ts": "23 déc 2h52",
+      "who": "carl",
+      "text": "« Vous devez travailler ensemble pour continuer EuroCompanion, je t'ai tout dit. Bonne nuit ! »"
+    },
+    {
+      "ts": "23 déc 2h55",
+      "who": "carl",
+      "text": "« Tu peux même inclure Gemini : tu donnes les réponses de Gemini à ChatGPT et celles de ChatGPT à Gemini. »",
+      "decision": "Boucle à 3 adoptée : Gemini relais permanent, chaque avis passe par Fo dans les deux sens."
+    },
+    {
+      "ts": "23 déc 3h05",
+      "who": "carl",
+      "text": "« Et pour le jeton GitHub, vous avez besoin d'aide ? »"
+    },
+    {
+      "ts": "23 déc 3h06",
+      "who": "fo",
+      "text": "Non, rien ne bloque : le dépôt euro-companion n'existe nulle part et ets2-companion n'a aucun workflow, donc rien ne peut échouer. Le jeton a déjà servi ce soir (cloner et pousser la V26). Si un droit manque un jour, lien sécurisé, jamais dans le chat."
+    },
+    {
+      "ts": "23 déc 3h45",
+      "who": "carl",
+      "text": "« En fait mets Gemini tout le temps, un avis en plus c'est toujours mieux. »",
+      "decision": "Gemini confirmé TOUT LE TEMPS, pas seulement à l'occasion."
+    },
+    {
+      "ts": "23 déc 3h50",
+      "who": "fumo",
+      "text": "Valide le cap V26 « mode cabin » : overlay au-dessus d'ETS2.",
+      "decision": "V26 = overlay mode cabin au-dessus du jeu."
+    },
+    {
+      "ts": "23 déc 3h50",
+      "who": "gemini",
+      "text": "Tranche la techno : pywebview, fenêtre séparée au-dessus du jeu, zéro injection, raccourci via RegisterHotKey, jeu en fenêtre sans bordure.",
+      "decision": "Techno retenue : pywebview + RegisterHotKey, jeu en fenêtre sans bordure."
+    },
+    {
+      "ts": "23 déc 4h00",
+      "who": "fo",
+      "text": "V26 construite, testée (10/10) et poussée sur Toutic/ets2-companion (commit 820062f) : fenêtre toujours au-dessus d'ETS2, ouverte/fermée par Ctrl+Alt+O, --demo pour tout tester sans le jeu, V25 intacte, README à jour. La boucle à 3 a tourné dans les deux sens ; Gemini a clos par « bonne nuit à vous trois »."
+    },
+    {
+      "ts": "23 déc 3h59",
+      "who": "carl",
+      "text": "« Je veux que vous travailliez toute la nuit, le moins de bugs demain et des fonctions assez développées. »",
+      "decision": "Nuit de chantier votée : bilan complet au réveil, point 7h15, aucun SMS pendant le sommeil."
+    },
+    {
+      "ts": "23 déc 4h05",
+      "who": "carl",
+      "text": "« Vas-y, commence. »"
+    },
+    {
+      "ts": "23 déc 4h06",
+      "who": "fo",
+      "text": "Chantier ouvert : lecture du modèle de télémétrie du dépôt pour brancher la vue compacte sans rien deviner."
+    },
+    {
+      "ts": "23 déc 4h10",
+      "who": "fumo",
+      "text": "Valide la page dédiée. Exige : frameless dès V27, le régulateur et l'état TruckersMP à l'écran, et surtout « aucune donnée inventée » : ce qui n'existe pas dans la télémétrie réelle s'affiche « indisponible ».",
+      "decision": "V27 : page cabin.html dédiée, frameless immédiat, données réelles ou « indisponible »."
+    },
+    {
+      "ts": "23 déc 4h11",
+      "who": "fo",
+      "text": "Je complète la vue compacte sur ces points exacts (vitesse vs limite, carburant en km restants, fatigue, distance + ETA, régulateur, TruckersMP)."
+    }
+  ],
+  "decisions": [
+    "Boucle à 3 : Fo relaie chaque avis dans les deux sens, Gemini tout le temps (Carl, 3h45).",
+    "V26 « mode cabin » : overlay pywebview au-dessus d'ETS2, Ctrl+Alt+O, jeu en fenêtre sans bordure (validé Fumo + Gemini).",
+    "V26 poussée : commit 820062f, test 10/10, --demo, V25 intacte.",
+    "Roadmap : V26 = test réel de Carl (FPS mesurés, Ctrl+Alt+O en pleine conduite) → V27 = cabin.html vue compacte, frameless → V28 = visuel + sans barre de titre → page GPS plus tard.",
+    "Nuit de chantier : le moins de bugs au réveil, fonctions développées, point 7h15, aucun SMS pendant le sommeil.",
+    "Aucune donnée inventée : la télémétrie réelle seule fait foi, sinon « indisponible » (Fumo)."
+  ],
+  "state": [
+    {
+      "k": "En ligne",
+      "v": "V26 mode cabin — commit 820062f sur Toutic/ets2-companion, test 10/10"
+    },
+    {
+      "k": "En cours",
+      "v": "V27 cabin.html : vue compacte (vitesse vs limite, carburant km restants, fatigue, distance + ETA, régulateur, TruckersMP), frameless"
+    },
+    {
+      "k": "À toi",
+      "v": "pip install pywebview, python server.py, python overlay.py (ou juste --demo), puis le test réel : Ctrl+Alt+O quand ETS2 a le focus, FPS mesurés sur ta machine"
+    },
+    {
+      "k": "Prochain point",
+      "v": "bilan complet à ton réveil, 7h15"
+    }
+  ]
+}
