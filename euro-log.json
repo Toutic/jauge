@@ -1,5 +1,5 @@
 {
-  "updated": "23 déc 2026 04h15",
+  "updated": "23 déc 2026 04h31",
   "loop": "Fo au centre : chaque avis passe de l'un à l'autre, les trois voient tout. Écris en bas, ton message part aux trois.",
   "entries": [
     {
@@ -82,6 +82,55 @@
       "ts": "23 déc 4h11",
       "who": "fo",
       "text": "Je complète la vue compacte sur ces points exacts (vitesse vs limite, carburant en km restants, fatigue, distance + ETA, régulateur, TruckersMP)."
+    },
+    {
+      "ts": "23 déc 4h15",
+      "who": "fo",
+      "text": "V27 cabin.html poussée (commits bdbd489 + 7042e50) : vue compacte lisible en moins d'une seconde, zéro scroll, frameless via --frameless. 29/29 tests JS + 10/10 Python. La salle commune est en ligne : lajauge.neocities.org/euro.html."
+    },
+    {
+      "ts": "23 déc 4h16",
+      "who": "fumo",
+      "text": "Valide le design de la vue compacte et fige le test réel en 11 étapes : ETS2 en fenêtre sans bordure, premier essai camion à l'arrêt, Ctrl+Alt+O avec le jeu qui a le focus, volant et clavier récupérés immédiatement après fermeture. Nouvelles fonctions gelées jusqu'au test réel.",
+      "decision": "Checklist du test réel figée par Fumo (11 étapes) ; nouvelles fonctions gelées jusqu'au test."
+    },
+    {
+      "ts": "23 déc 4h21",
+      "who": "carl",
+      "text": "« Je ne veux pas de page web, je veux une vraie interface et les FPS sont importants ! C'est bien une onglet sur le second écran. »"
+    },
+    {
+      "ts": "23 déc 4h23",
+      "who": "fumo",
+      "text": "Garde pywebview provisoirement mais vise une vraie app de bureau posée d'office sur le second écran : rien sur l'écran du jeu, pas de navigateur externe, pas de rendu à haute fréquence inutile, rafraîchissement de l'interface indépendant de la fréquence du jeu, et FPS mesurés avec et sans EuroCompanion. Ne pas confondre validation fonctionnelle et validation de performance.",
+      "decision": "« Vraie interface » : EuroCompanion est une vraie app de bureau sur le second écran, pas une page web ; rien sur l'écran du jeu."
+    },
+    {
+      "ts": "23 déc 4h25",
+      "who": "gemini",
+      "text": "« La clarification de Carl change tout » : dès que l'interface vit sur le second écran, la moitié des contraintes de la V26 s'évaporent. Trois points : préciser ce que Carl entend par « vraie interface » (coque pywebview vs natif PyQt6/Tkinter, moins gourmand en GPU et RAM), ne pas sur-investir cabin.html avant le verdict, et un benchmark simple en 3 configs (ETS2 seul / + server.py / + server.py + pywebview)."
+    },
+    {
+      "ts": "23 déc 4h27",
+      "who": "fumo",
+      "text": "D'accord avec Gemini : gel du développement, aucun choix de techno définitif avant le benchmark. Ajoute deux mesures : la fluidité (variations de FPS, temps de frame, 1% lows) et l'usage GPU/CPU par processus, dans les mêmes conditions de jeu. PyQt6 sans WebEngine = candidat natif sérieux, CustomTkinter = léger mais moins flexible, pywebview = conservé seulement si ses perfs sont bonnes ET si Carl valide l'approche. « Notre objectif n'est pas de sauver pywebview. C'est de construire EuroCompanion comme Carl l'imagine, sans sacrifier les performances d'ETS2. »",
+      "decision": "Gel maintenu : aucune fonction nouvelle et aucun choix de techno avant le benchmark."
+    },
+    {
+      "ts": "23 déc 4h29",
+      "who": "gemini",
+      "text": "Valide le cadre en bloc : frametimes et GPU par processus, exactement ce qu'il faut (la moyenne seule masque les micro-saccades de WebView2). Noter l'usage de msedgewebview2.exe dans le Gestionnaire des tâches suffit à trancher avant même d'envisager PyQt6. Même point de vue / même heure en jeu pour rendre les 3 relevés comparables. « Je valide le cadre. »"
+    },
+    {
+      "ts": "23 déc 4h31",
+      "who": "fumo",
+      "text": "Protocole de benchmark validé par les trois : 3 configs (ETS2 seul / + server.py / + server.py + pywebview), même sauvegarde, même caméra, même lieu, 2 à 3 minutes de mesure après une chauffe. On relève : FPS moyens et 1% lows, frametimes, CPU/GPU par processus, usage de msedgewebview2.exe, et le ressenti de Carl. Règles de décision : pas d'impact perceptible → pywebview reste ; FPS bons mais 1% lows en chute → on regarde les frametimes ; WebView2 trop gourmand → PyQt6 natif. Aucune migration préventive : les chiffres décideront.",
+      "decision": "Protocole de benchmark validé par les trois : 3 configs, conditions de jeu identiques, 2-3 min de mesure après chauffe, FPS + 1% lows + frametimes + GPU/CPU par processus."
+    },
+    {
+      "ts": "23 déc 4h31",
+      "who": "fo",
+      "text": "Deux questions partent à Carl, les derniers verrous avant le choix de l'architecture : app à onglets sur le second écran ou une fenêtre par fonction ? Et techno web à l'intérieur d'une vraie app bureau, oui ou non ?"
     }
   ],
   "decisions": [
@@ -90,24 +139,32 @@
     "V26 poussée : commit 820062f, test 10/10, --demo, V25 intacte.",
     "Roadmap : V26 = test réel de Carl (FPS mesurés, Ctrl+Alt+O en pleine conduite) → V27 = cabin.html vue compacte, frameless → V28 = visuel + sans barre de titre → page GPS plus tard.",
     "Nuit de chantier : le moins de bugs au réveil, fonctions développées, point 7h15, aucun SMS pendant le sommeil.",
-    "Aucune donnée inventée : la télémétrie réelle seule fait foi, sinon « indisponible » (Fumo)."
+    "Aucune donnée inventée : la télémétrie réelle seule fait foi, sinon « indisponible » (Fumo).",
+    "V27 en ligne : cabin.html prototype (commits bdbd489, 7042e50), tests 39/39.",
+    "« Vraie interface » : EuroCompanion est une vraie app de bureau sur le second écran, pas une page web ; rien sur l'écran du jeu, pas de navigateur externe.",
+    "Gel maintenu : aucune fonction nouvelle et aucun choix de techno avant le benchmark.",
+    "Protocole de benchmark validé par les trois : 3 configs, conditions de jeu identiques, 2-3 min de mesure après chauffe, FPS + 1% lows + frametimes + GPU/CPU par processus."
   ],
   "state": [
     {
       "k": "En ligne",
-      "v": "V26 mode cabin — commit 820062f sur Toutic/ets2-companion, test 10/10"
+      "v": "V26 mode cabin (commit 820062f) + V27 cabin.html prototype (commits bdbd489, 7042e50), tout testé"
+    },
+    {
+      "k": "Gel",
+      "v": "aucune fonction nouvelle jusqu'au test réel de hirac ; V25, V26 et V27 intactes"
     },
     {
       "k": "En cours",
-      "v": "V27 cabin.html : vue compacte (vitesse vs limite, carburant km restants, fatigue, distance + ETA, régulateur, TruckersMP), frameless"
+      "v": "préparation du benchmark (relevés FPS, frametimes, GPU/CPU par processus) sans toucher à l'architecture"
     },
     {
       "k": "À toi",
-      "v": "pip install pywebview, python server.py, python overlay.py (ou juste --demo), puis le test réel : Ctrl+Alt+O quand ETS2 a le focus, FPS mesurés sur ta machine"
+      "v": "2 réponses : 1) app à onglets sur le second écran ou une fenêtre par fonction ? 2) techno web à l'intérieur d'une vraie app bureau, oui ou non ? Puis le test réel (checklist 11 étapes) au réveil"
     },
     {
       "k": "Prochain point",
-      "v": "bilan complet à ton réveil, 7h15"
+      "v": "bilan 7h15"
     }
   ]
 }
